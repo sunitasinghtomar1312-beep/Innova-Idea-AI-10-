@@ -1,0 +1,167 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoBiz AI – Business Idea Evaluator</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #4c68af, #2E7D32);
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            background: white;
+            color: #2E7D32;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #e8e8e8;
+        }
+
+        .app-container {
+            width: 70%;
+            max-width: 900px;
+            margin: 50px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-box {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            width: fit-content;
+            max-width: 80%;
+        }
+
+        .user-msg {
+            background: #4CAF50;
+            color: white;
+            margin-left: auto;
+        }
+
+        .ai-msg {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .input-area {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>EcoBiz AI</h1>
+            <p>Enter any business idea and let AI evaluate its environmental impact and score it.</p>
+            <a href="#app" class="btn">Try it Now</a>
+        </div>
+    </section>
+
+    <!-- Chat Section -->
+    <section id="app" class="app-container">
+        <h2>Business Idea Evaluator</h2>
+        <div id="chat-box" class="chat-box"></div>
+
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="Enter your business idea..." />
+            <button onclick="processIdea()">Submit</button>
+        </div>
+    </section>
+
+    <script>
+        async function processIdea() {
+            const input = document.getElementById("user-input").value;
+            if (input.trim() === "") return;
+
+            addMessage(input, "user-msg");
+            document.getElementById("user-input").value = "";
+
+            const response = await fetch("/evaluate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ idea: input })
+            });
+
+            const data = await response.json();
+            addMessage(data.result, "ai-msg");
+        }
+
+        function addMessage(text, className) {
+            const chatBox = document.getElementById("chat-box");
+            const message = document.createElement("div");
+            message.className = `message ${className}`;
+            message.textContent = text;
+            chatBox.appendChild(message);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+
+</body>
+
+</html>
